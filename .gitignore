@@ -1,0 +1,35 @@
+# Build output
+out/
+dist/
+
+# Dependencies
+node_modules/
+
+# VS Code extension testing
+.vscode-test/
+
+# Packaged extension
+*.vsix
+
+# macOS
+.DS_Store
+
+# Claude Code
+.claude/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Editor
+*.swp
+*.swo
+*~
+
+# Environment
+.env
+.env.local
+
+# TypeScript cache
+*.tsbuildinfo
+homebrew-manager-*.vsix

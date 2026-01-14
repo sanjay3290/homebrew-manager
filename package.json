@@ -1,0 +1,206 @@
+{
+  "name": "homebrew-manager",
+  "displayName": "Homebrew Manager",
+  "description": "Manage Homebrew packages directly from VS Code - install, update, and remove packages without leaving your editor",
+  "version": "0.1.0",
+  "publisher": "sanjay3290",
+  "author": {
+    "name": "Sanjay"
+  },
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": ["homebrew", "brew", "macos", "package manager", "cask", "formula"],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sanjay3290/homebrew-manager"
+  },
+  "activationEvents": [
+    "onView:homebrewPackages",
+    "workspaceContains:**/Brewfile"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [{
+        "id": "homebrew-manager",
+        "title": "Homebrew",
+        "icon": "media/icon.svg"
+      }]
+    },
+    "views": {
+      "homebrew-manager": [
+        {
+          "id": "homebrewPackages",
+          "name": "Installed Packages"
+        },
+        {
+          "id": "homebrewOutdated",
+          "name": "Outdated"
+        },
+        {
+          "id": "homebrewServices",
+          "name": "Services"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "homebrew.refresh",
+        "title": "Refresh",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "homebrew.install",
+        "title": "Install Package",
+        "icon": "$(add)"
+      },
+      {
+        "command": "homebrew.uninstall",
+        "title": "Uninstall Package",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "homebrew.upgrade",
+        "title": "Upgrade Package",
+        "icon": "$(arrow-up)"
+      },
+      {
+        "command": "homebrew.upgradeAll",
+        "title": "Upgrade All Packages"
+      },
+      {
+        "command": "homebrew.search",
+        "title": "Search Packages",
+        "icon": "$(search)"
+      },
+      {
+        "command": "homebrew.showInfo",
+        "title": "Show Package Info"
+      },
+      {
+        "command": "homebrew.startService",
+        "title": "Start Service",
+        "icon": "$(play)"
+      },
+      {
+        "command": "homebrew.stopService",
+        "title": "Stop Service",
+        "icon": "$(debug-stop)"
+      },
+      {
+        "command": "homebrew.restartService",
+        "title": "Restart Service",
+        "icon": "$(debug-restart)"
+      },
+      {
+        "command": "homebrew.cleanup",
+        "title": "Cleanup Old Versions"
+      },
+      {
+        "command": "homebrew.doctor",
+        "title": "Run Brew Doctor"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "homebrew.refresh",
+          "when": "view == homebrewPackages || view == homebrewOutdated || view == homebrewServices",
+          "group": "navigation"
+        },
+        {
+          "command": "homebrew.install",
+          "when": "view == homebrewPackages",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "homebrew.upgrade",
+          "when": "view == homebrewOutdated && viewItem == outdatedPackage"
+        },
+        {
+          "command": "homebrew.upgrade",
+          "when": "view == homebrewPackages && viewItem =~ /formula-outdated|cask-outdated/",
+          "group": "inline"
+        },
+        {
+          "command": "homebrew.uninstall",
+          "when": "view == homebrewPackages && viewItem =~ /formula|cask/"
+        },
+        {
+          "command": "homebrew.showInfo",
+          "when": "view == homebrewPackages && viewItem =~ /formula|cask/"
+        },
+        {
+          "command": "homebrew.startService",
+          "when": "view == homebrewServices && viewItem == service-stopped",
+          "group": "inline"
+        },
+        {
+          "command": "homebrew.stopService",
+          "when": "view == homebrewServices && viewItem == service-started",
+          "group": "inline"
+        },
+        {
+          "command": "homebrew.restartService",
+          "when": "view == homebrewServices && viewItem == service-started"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "homebrew.uninstall",
+          "when": "false"
+        },
+        {
+          "command": "homebrew.upgrade",
+          "when": "false"
+        },
+        {
+          "command": "homebrew.showInfo",
+          "when": "false"
+        },
+        {
+          "command": "homebrew.startService",
+          "when": "false"
+        },
+        {
+          "command": "homebrew.stopService",
+          "when": "false"
+        },
+        {
+          "command": "homebrew.restartService",
+          "when": "false"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext ts",
+    "lint:fix": "eslint src --ext ts --fix",
+    "test": "node ./out/test/runTest.js",
+    "package": "vsce package",
+    "publish": "vsce publish"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^6.13.0",
+    "@typescript-eslint/parser": "^6.13.0",
+    "@vscode/test-electron": "^2.3.8",
+    "eslint": "^8.54.0",
+    "typescript": "^5.3.2",
+    "@vscode/vsce": "^2.22.0"
+  }
+}
